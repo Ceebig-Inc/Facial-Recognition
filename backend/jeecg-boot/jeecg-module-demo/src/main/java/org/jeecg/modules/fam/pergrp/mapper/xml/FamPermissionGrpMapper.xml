@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="org.jeecg.modules.fam.pergrp.mapper.FamPermissionGrpMapper">
+
+    <select id="selectByIds" resultType="org.jeecg.modules.fam.pergrp.entity.FamPermissionGrp" parameterType="list">
+        SELECT * FROM fam_permission_grp
+        WHERE id IN
+        <foreach item="id" index="index" collection="ids" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+    </select>
+
+</mapper>
